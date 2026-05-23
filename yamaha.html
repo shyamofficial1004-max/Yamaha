@@ -132,40 +132,17 @@ color:#64748b;
 background:#f1f5f9;
 }
 
-.topnav{
-position:sticky;
-top:0;
-z-index:1000;
-background:#020617;
-padding:15px;
-border-radius:12px;
-display:flex;
-flex-wrap:wrap;
-gap:10px;
-justify-content:center;
-box-shadow:0 10px 20px rgba(0,0,0,0.4);
-}
-
-.topnav a{
-text-decoration:none;
-background:#0ea5e9;
-color:white;
-padding:8px 14px;
-border-radius:8px;
-font-size:13px;
-font-weight:700;
-}
-
-.topnav a:hover{
-background:#0284c7;
+.link-text{
+font-size:11px;
+color:#475569;
+word-break:break-all;
+padding:0 10px;
 }
 
 </style>
 </head>
 
 <body>
-
-<div class="topnav" id="topnav"></div>
 
 <script>
 
@@ -178,8 +155,6 @@ const lines = [
 { line:"FRAME LINE 4", code:"05-203" }
 ];
 
-const nav = document.getElementById("topnav");
-
 lines.forEach((item, lineIndex)=>{
 
 for(let r=1; r<=7; r++){
@@ -189,12 +164,6 @@ let machineNo = `${item.code}-100-${r}00`;
 let anchorID = `FL${lineIndex+1}R${r}`;
 
 let qrLink = `${baseURL}#${anchorID}`;
-
-nav.innerHTML += `
-<a href="#${anchorID}">
-${anchorID}
-</a>
-`;
 
 document.write(`
 
@@ -257,7 +226,7 @@ alt="QR Code"
 
 </div>
 
-<div style="font-size:12px;color:#475569;word-break:break-all;">
+<div class="link-text">
 ${qrLink}
 </div>
 
