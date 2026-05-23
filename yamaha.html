@@ -1,8 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 
 <title>Robot Cabin Details</title>
 
@@ -19,7 +25,7 @@ background:linear-gradient(135deg,#0f172a,#1e293b);
 font-family:Arial, Helvetica, sans-serif;
 display:flex;
 flex-direction:column;
-gap:30px;
+gap:80px;
 }
 
 .plate{
@@ -29,6 +35,9 @@ background:#ffffff;
 border-radius:12px;
 overflow:hidden;
 box-shadow:0 15px 40px rgba(0,0,0,0.35);
+scroll-margin-top:20px;
+min-height:100vh;
+width:100%;
 }
 
 .header{
@@ -40,12 +49,12 @@ text-align:center;
 }
 
 .title{
-font-size:24px;
+font-size:28px;
 font-weight:700;
 }
 
 .subtitle{
-font-size:13px;
+font-size:14px;
 color:#e0f2fe;
 margin-top:6px;
 }
@@ -104,10 +113,12 @@ font-weight:700;
 cursor:pointer;
 border-radius:8px;
 font-size:14px;
+transition:0.3s;
 }
 
 button:hover{
 opacity:0.9;
+transform:scale(1.03);
 }
 
 .qr-box{
@@ -137,9 +148,33 @@ font-size:11px;
 color:#475569;
 word-break:break-all;
 padding:0 10px;
+text-align:center;
+}
+
+@media(max-width:768px){
+
+body{
+padding:15px;
+}
+
+.title{
+font-size:22px;
+}
+
+td{
+font-size:13px;
+padding:12px;
+}
+
+img{
+width:160px;
+height:160px;
+}
+
 }
 
 </style>
+
 </head>
 
 <body>
@@ -149,10 +184,12 @@ padding:0 10px;
 const baseURL = "https://shyamofficial1004-max.github.io/Yamaha/yamaha.html";
 
 const lines = [
+
 { line:"FRAME LINE 1", code:"05-200" },
 { line:"FRAME LINE 2", code:"05-201" },
 { line:"FRAME LINE 3", code:"05-202" },
 { line:"FRAME LINE 4", code:"05-203" }
+
 ];
 
 lines.forEach((item, lineIndex)=>{
@@ -172,7 +209,7 @@ document.write(`
 <div class="header">
 
 <div class="title">
-ROBOT CABIN : R${r}
+ROBOT CABIN : ${anchorID}
 </div>
 
 <div class="subtitle">
@@ -187,21 +224,45 @@ Updated on 2026
 
 <table>
 
-<tr><td>Location</td><td>${item.line}</td></tr>
+<tr>
+<td>Location</td>
+<td>${item.line}</td>
+</tr>
 
-<tr><td>Machine No</td><td>${machineNo}</td></tr>
+<tr>
+<td>Machine No</td>
+<td>${machineNo}</td>
+</tr>
 
-<tr><td>PLC Type</td><td>QCPU-Q00UJ</td></tr>
+<tr>
+<td>PLC Type</td>
+<td>QCPU-Q00UJ</td>
+</tr>
 
-<tr><td>HMI Type</td><td>GS2110-WTBD-N</td></tr>
+<tr>
+<td>HMI Type</td>
+<td>GS2110-WTBD-N</td>
+</tr>
 
-<tr><td>Weld Machine</td><td>OTC WB M-350L</td></tr>
+<tr>
+<td>Weld Machine</td>
+<td>OTC WB M-350L</td>
+</tr>
 
-<tr><td>Exhaust Motor</td><td>ABB 2HP</td></tr>
+<tr>
+<td>Exhaust Motor</td>
+<td>ABB 2HP</td>
+</tr>
 
-<tr><td>VFD</td><td>D700 / D800</td></tr>
+<tr>
+<td>VFD</td>
+<td>D700 / D800</td>
+</tr>
 
-<tr><td>Main source Panel</td><td>PCP-1-1 (MLTP-2S/S-2)</td></tr>
+<tr>
+<td>Main Source Panel</td>
+<td>PCP-1-1 (MLTP-2S/S-2)</td>
+</tr>
 
 </table>
 
@@ -219,7 +280,7 @@ Updated on 2026
 QR CODE - ${anchorID}
 </div>
 
-<img 
+<img
 src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(qrLink)}"
 alt="QR Code"
 >
