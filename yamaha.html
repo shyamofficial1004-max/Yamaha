@@ -1,313 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
-
 <title>Robot Cabin Details</title>
-
 <style>
-
-html{
-scroll-behavior:smooth;
-}
-
-body{
-margin:0;
-padding:30px;
-background:linear-gradient(135deg,#0f172a,#1e293b);
-font-family:Arial, Helvetica, sans-serif;
-display:flex;
-flex-direction:column;
-gap:80px;
-}
-
-.plate{
-max-width:900px;
-margin:auto;
-background:#ffffff;
-border-radius:12px;
-overflow:hidden;
-box-shadow:0 15px 40px rgba(0,0,0,0.35);
-scroll-margin-top:20px;
-min-height:100vh;
-width:100%;
-}
-
-.header{
-padding:24px;
-background:linear-gradient(135deg,#2563eb,#0ea5e9);
-color:white;
-border-bottom:4px solid #0f172a;
-text-align:center;
-}
-
-.title{
-font-size:28px;
-font-weight:700;
-}
-
-.subtitle{
-font-size:14px;
-color:#e0f2fe;
-margin-top:6px;
-}
-
-.updated{
-display:inline-block;
-margin-top:10px;
-background:#0f172a;
-color:#38bdf8;
-padding:5px 12px;
-border-radius:20px;
-font-size:11px;
-font-weight:600;
-}
-
-table{
-width:100%;
-border-collapse:collapse;
-font-size:14px;
-}
-
-td{
-padding:14px 16px;
-border-bottom:1px solid #e5e7eb;
-}
-
-td:first-child{
-width:40%;
-font-weight:700;
-color:#0f172a;
-background:#f0f9ff;
-border-right:2px solid #bae6fd;
-}
-
-td:last-child{
-color:#111827;
-font-weight:500;
-}
-
-.btn-area{
-padding:20px;
-text-align:center;
-background:#f8fafc;
-display:flex;
-flex-direction:column;
-gap:15px;
-align-items:center;
-}
-
-button{
-background:linear-gradient(135deg,#16a34a,#22c55e);
-color:white;
-border:none;
-padding:12px 18px;
-font-weight:700;
-cursor:pointer;
-border-radius:8px;
-font-size:14px;
-transition:0.3s;
-}
-
-button:hover{
-opacity:0.9;
-transform:scale(1.03);
-}
-
-.qr-box{
-background:white;
-padding:10px;
-border:2px solid #cbd5e1;
-border-radius:10px;
-}
-
-.qr-title{
-font-size:13px;
-font-weight:700;
-margin-bottom:8px;
-color:#0f172a;
-}
-
-.footer{
-padding:14px;
-text-align:center;
-font-size:12px;
-color:#64748b;
-background:#f1f5f9;
-}
-
-.link-text{
-font-size:11px;
-color:#475569;
-word-break:break-all;
-padding:0 10px;
-text-align:center;
-}
-
-@media(max-width:768px){
-
-body{
-padding:15px;
-}
-
-.title{
-font-size:22px;
-}
-
-td{
-font-size:13px;
-padding:12px;
-}
-
-img{
-width:160px;
-height:160px;
-}
-
-}
-
+html{scroll-behavior:smooth}
+body{margin:0;padding:30px;background:linear-gradient(135deg,#0f172a,#1e293b);font-family:Arial,Helvetica,sans-serif;display:flex;flex-direction:column;gap:80px}
+.plate{max-width:900px;margin:auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 15px 40px rgba(0,0,0,.35);min-height:100vh;width:100%}
+.header{padding:24px;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:white;border-bottom:4px solid #0f172a;text-align:center}
+.title{font-size:28px;font-weight:700}
+.subtitle{font-size:14px;color:#e0f2fe;margin-top:6px}
+.updated{display:inline-block;margin-top:10px;background:#0f172a;color:#38bdf8;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:14px 16px;border-bottom:1px solid #e5e7eb}
+td:first-child{width:40%;font-weight:700;color:#0f172a;background:#f0f9ff;border-right:2px solid #bae6fd}
+.btn-area{padding:20px;text-align:center;background:#f8fafc;display:flex;flex-direction:column;gap:15px;align-items:center}
+button{background:linear-gradient(135deg,#16a34a,#22c55e);color:white;border:none;padding:12px 18px;font-weight:700;cursor:pointer;border-radius:8px}
+.qr-box{background:white;padding:10px;border:2px solid #cbd5e1;border-radius:10px}
+.footer{padding:14px;text-align:center;font-size:12px;color:#64748b;background:#f1f5f9}
+.link-text{font-size:11px;color:#475569;word-break:break-all;padding:0 10px;text-align:center}
+.wps-float{position:fixed;top:10px;right:10px;width:400px;background:#fff;padding:15px;border-radius:12px;box-shadow:0 5px 20px rgba(0,0,0,.3);z-index:99999;max-height:90vh;overflow:auto}
+.wps-float input{width:62%;padding:10px}
+.search-card{border:1px solid #ddd;border-radius:8px;padding:10px;margin-top:10px;background:#f8fafc}
 </style>
-
 </head>
-
 <body>
 
+<div class="wps-float">
+<h3>TYPE WPS ERROR CODE</h3>
+<input id="wpsCode" placeholder="E-300 / 300 / CAN">
+<button onclick="searchCode()">SEARCH</button>
+<div id="wpsResult">Database Loaded: 85 codes</div>
+</div>
+
 <script>
+const errorDatabase = [{"code": "E-000", "type": "Error", "item": "Operation Stop", "description": "Welding power source stopped due to operation stop signal", "solution": "Check TM3 pin3 and pin4 on PCB P30086S"}, {"code": "E-010", "type": "Error", "item": "Start-up Torch Switch ON Error", "description": "Torch switch ON when power turned on", "solution": "Turn OFF torch switch"}, {"code": "E-011", "type": "Error", "item": "Start-up Torch Switch ON Error (Without arcstart)", "description": "Torch switch ON without arc start", "solution": "Turn OFF torch switch"}, {"code": "E-020", "type": "Error", "item": "Start-up Inching ON Error", "description": "Inching ON when power turned on", "solution": "Turn OFF inching"}, {"code": "E-030", "type": "Error", "item": "USB Communication Error (USB File Error)", "description": "USB file error", "solution": "Check Version.txt and program file name"}, {"code": "E-031", "type": "Error", "item": "USB Communication Error (USB Initialization Error)", "description": "USB flash drive not connected", "solution": "Check USB connection"}, {"code": "E-032", "type": "Error", "item": "USB Writing Error (Master)", "description": "Master software writing error", "solution": "Reconnect USB and rewrite software"}, {"code": "E-033", "type": "Error", "item": "USB Writing Error (Slave)", "description": "Slave software writing error", "solution": "Reconnect USB and rewrite software"}, {"code": "E-034", "type": "Error", "item": "USB Writing Error (Panel)", "description": "Panel software writing error", "solution": "Reconnect USB and rewrite software"}, {"code": "E-035", "type": "Error", "item": "Serial Number Error", "description": "PCB P30099P has no serial number", "solution": "Replace PCB P30099P"}, {"code": "E-036", "type": "Error", "item": "Writing Count Error", "description": "Software writing limit reached", "solution": "Purchase additional special software"}, {"code": "E-037", "type": "Error", "item": "Welding Power Source Identification Error", "description": "Wrong software model detected", "solution": "Check software matches model"}, {"code": "E-040", "type": "Error", "item": "Panel Communication Error", "description": "Communication error between P30099P and P30304R", "solution": "Check CN1/CN4 wiring"}, {"code": "E-041", "type": "Error", "item": "Panel Start-up Time-out Error", "description": "Communication error between P30099P and P30304R", "solution": "Check communication wiring"}, {"code": "E-042", "type": "Error", "item": "Slave Communication Error", "description": "Internal communication error in P30099P", "solution": "Replace PCB P30099P"}, {"code": "E-050", "type": "Error", "item": "Control Board Communication Error Timeout", "description": "HCI communication error 0", "solution": "Notify service center"}, {"code": "E-051", "type": "Error", "item": "Control Board Communication Error Watchdog", "description": "HCI communication error 1", "solution": "Notify service center"}, {"code": "E-052", "type": "Error", "item": "Control Board Communication Error Parameter", "description": "Parameter transmission error", "solution": "Notify service center"}, {"code": "E-053", "type": "Error", "item": "Control Board Communication Error NAK Resending Over", "description": "HCI communication error 3", "solution": "Notify service center"}, {"code": "E-054", "type": "Error", "item": "Control Board Communication Error Application Parameter", "description": "Application parameter error", "solution": "Notify service center"}, {"code": "E-055", "type": "Error", "item": "Slave HCI Communication Timeout", "description": "HCI communication error 5", "solution": "Notify service center"}, {"code": "E-056", "type": "Error", "item": "Slave HCI Communication Watchdog", "description": "HCI communication error 6", "solution": "Notify service center"}, {"code": "E-057", "type": "Error", "item": "Slave HCI Communication Parameter", "description": "Parameter error", "solution": "Notify service center"}, {"code": "E-058", "type": "Error", "item": "Slave HCI Communication NAK Resending Over", "description": "HCI communication error 8", "solution": "Notify service center"}, {"code": "E-059", "type": "Error", "item": "Slave HCI Communication Application Parameter", "description": "Application parameter error", "solution": "Notify service center"}, {"code": "E-074", "type": "Error", "item": "USB File Error IO_WRITE", "description": "USB file error", "solution": "Check Version.txt"}, {"code": "E-075", "type": "Error", "item": "USB File Error IO_OPEN", "description": "USB file error", "solution": "Check Version.txt"}, {"code": "E-078", "type": "Error", "item": "USB Initialization Error IO_DEV_FIND", "description": "USB flash drive not connected", "solution": "Check USB/CN46/CN9 connections"}, {"code": "E-094", "type": "Error", "item": "MPC Zero Point Deviation Error", "description": "Gas flow control unit zero point error", "solution": "Check gas type, pressure and settings"}, {"code": "E-095", "type": "Error", "item": "MPC Parameter Setting Error", "description": "Data cannot be set to gas flow control unit", "solution": "Check gas flow settings"}, {"code": "E-096", "type": "Error", "item": "MPC Communication Error", "description": "Gas flow control unit not connected", "solution": "Check gas saver wiring"}, {"code": "E-097", "type": "Error", "item": "Initial Data Not Set to MPC", "description": "Instantaneous power failure in gas flow controller", "solution": "Check gas saver power cable"}, {"code": "E-098", "type": "Error", "item": "MPC Alarm", "description": "Gas flow deviation or gas saver fault", "solution": "Check pressure, piping and alarm settings"}, {"code": "E-099", "type": "Error", "item": "Gas Flow Rate Warning", "description": "Specified gas flow not achieved", "solution": "Check gas pressure and timing"}, {"code": "E-100", "type": "Error", "item": "Control Power Failure", "description": "+24V and ±15V power deterioration", "solution": "Investigate power failure"}, {"code": "E-110", "type": "Error", "item": "Control Power Failure", "description": "Control power deterioration on P30099P", "solution": "Investigate power failure"}, {"code": "E-150", "type": "Error", "item": "Input Over Voltage Error", "description": "Input over-voltage detected", "solution": "Check input voltage"}, {"code": "E-160", "type": "Warning", "item": "Insufficient Input Voltage Warning", "description": "Input voltage low", "solution": "Check input voltage"}, {"code": "E-200", "type": "Error", "item": "Primary Current Detection Circuit Failure", "description": "Primary current detector disconnected", "solution": "Check CN25"}, {"code": "E-210", "type": "Error", "item": "Output Voltage Error", "description": "Output voltage error detected", "solution": "Investigate output voltage"}, {"code": "E-220", "type": "Error", "item": "Primary Main Circuit Failure", "description": "Primary main circuit failure", "solution": "Investigate main circuit"}, {"code": "E-230", "type": "Error", "item": "Primary Main Circuit Driver Failure", "description": "Driver failure detected", "solution": "Check CN21-CN24 and CN64"}, {"code": "E-240", "type": "Error", "item": "Secondary Current Detection Circuit Failure", "description": "Secondary current detector failure", "solution": "Check CN29 and CT2"}, {"code": "E-250", "type": "Error", "item": "Secondary Diode Failure", "description": "Secondary diode short circuit", "solution": "Replace diode after testing"}, {"code": "E-260", "type": "Error", "item": "Output Voltage Detection Circuit Failure", "description": "Voltage detection circuit failure", "solution": "Check CN27"}, {"code": "E-300", "type": "Error", "item": "Abnormal Temperature", "description": "Thermostat CN11 temperature alarm", "solution": "Check cooling and airflow"}, {"code": "E-301", "type": "Error", "item": "Abnormal Temperature (DCL)", "description": "Thermostat CN12 temperature alarm", "solution": "Check cooling and airflow"}, {"code": "E-302", "type": "Error", "item": "Abnormal Temperature (Inverter)", "description": "Thermostat CN58 temperature alarm", "solution": "Check cooling and airflow"}, {"code": "E-303", "type": "Error", "item": "Abnormal Temperature (PCB P30099P)", "description": "PCB temperature alarm", "solution": "Check cooling and airflow"}, {"code": "E-310", "type": "Warning", "item": "Fan Warning FM2", "description": "Fan rotation trouble", "solution": "Check obstruction"}, {"code": "E-311", "type": "Warning", "item": "Fan Warning FM1", "description": "Fan rotation trouble", "solution": "Check obstruction"}, {"code": "E-312", "type": "Warning", "item": "Fan Warning FM3", "description": "Fan rotation trouble", "solution": "Check obstruction"}, {"code": "E-313", "type": "Warning", "item": "Fan Warning FM4", "description": "Fan rotation trouble", "solution": "Check obstruction"}, {"code": "E-500", "type": "Error", "item": "Abnormal Water Pressure", "description": "Water pressure abnormal", "solution": "Check torch cooling setting"}, {"code": "E-615", "type": "Warning", "item": "Memory Backup Warning", "description": "Memory data corrupted", "solution": "Notify service center"}, {"code": "E-700", "type": "Error", "item": "Output Overcurrent Error", "description": "Output overcurrent >1 second", "solution": "Check short circuit"}, {"code": "E-710", "type": "Error", "item": "Lack Phase Detection Error", "description": "Open W phase detected", "solution": "Check V-W voltage"}, {"code": "E-800", "type": "Error", "item": "Wire Feeder Encoder A Phase Error", "description": "Encoder A pulse missing", "solution": "Check wire 304"}, {"code": "E-801", "type": "Error", "item": "Wire Feeder Encoder B Phase Error", "description": "Encoder B pulse missing", "solution": "Check wire 305"}, {"code": "E-810", "type": "Error", "item": "Governor Circuit Abnormal Temperature", "description": "P30087Q overheating", "solution": "Check motor wiring"}, {"code": "E-820", "type": "Warning", "item": "Motor Overload Warning", "description": "Motor current exceeds F10", "solution": "Check feed obstruction"}, {"code": "E-830", "type": "Error", "item": "Motor Overcurrent Error", "description": "Motor current exceeds 4.5A", "solution": "Check motor wiring"}, {"code": "E-850", "type": "Error", "item": "Feed 24V Power Source Failure", "description": "24V power failure", "solution": "Check CH2-CH1 voltage"}, {"code": "E-860", "type": "Error", "item": "Feed 48V Power Source Failure", "description": "48V power failure", "solution": "Check CH10-CH9 voltage"}, {"code": "E-900", "type": "Error", "item": "Software Error Stack Overflow", "description": "Insufficient stack due to software error", "solution": "Notify service center"}, {"code": "E-901", "type": "Error", "item": "Software Error Watchdog", "description": "Software error detected", "solution": "Notify service center"}, {"code": "E-902", "type": "Error", "item": "Software Error Data Abort", "description": "Software error detected", "solution": "Notify service center"}, {"code": "E-903", "type": "Error", "item": "Software Error No Cause of Interrupt", "description": "Software error detected", "solution": "Notify service center"}, {"code": "E-904", "type": "Error", "item": "Software Error Flush Overwrite", "description": "CN55 pin short or software missing", "solution": "Check CN55 pins 3 and 4"}, {"code": "E-905", "type": "Error", "item": "Software Error I2C Timeout", "description": "IC trouble on P30099P", "solution": "Notify service center"}, {"code": "E-906", "type": "Error", "item": "Software Error EEPROM Timeout", "description": "Software error detected", "solution": "Notify service center"}, {"code": "E-907", "type": "Error", "item": "Software Error DSP Software Error", "description": "Software error detected", "solution": "Notify service center"}, {"code": "E-910", "type": "Error", "item": "Software Error No Space in Memory Pool", "description": "Software error detected", "solution": "Notify service center"}, {"code": "E-911", "type": "Error", "item": "Software Error Excess Memory Pool Size", "description": "Software error detected", "solution": "Notify service center"}, {"code": "E-912", "type": "Error", "item": "Software Error Access Error to Data Structure", "description": "Software error detected", "solution": "Notify service center"}, {"code": "E-950", "type": "Error", "item": "CAN Bus Off Error", "description": "CAN communication abnormal", "solution": "Check CAN line"}, {"code": "E-951", "type": "Error", "item": "CAN ID Duplicate Error", "description": "Duplicate CAN ID", "solution": "Review F41 setting"}, {"code": "E-952", "type": "Error", "item": "CAN Error", "description": "Watchdog timeout", "solution": "Notify service center"}, {"code": "E-953", "type": "Error", "item": "CAN Received Data Error", "description": "Abnormal CAN data received", "solution": "Check CAN wiring and terminator"}, {"code": "E-954", "type": "Error", "item": "CAN Error Buffer Overflow", "description": "No CAN memory space", "solution": "Notify service center"}, {"code": "E-955", "type": "Error", "item": "CAN Power Source Type Mismatch", "description": "Power source type mismatch", "solution": "Check F43 and upgrade version"}, {"code": "E-956", "type": "Error", "item": "CAN Sending/Receiving Memory Error", "description": "Software error detected", "solution": "Notify service center"}, {"code": "E-957", "type": "Error", "item": "CAN Error Timeout", "description": "CAN timeout", "solution": "Notify service center"}, {"code": "E-958", "type": "Error", "item": "CAN Error Command Receipt", "description": "CAN error command received", "solution": "Inspect CAN network"}, {"code": "E-959", "type": "Warning", "item": "No CAN Error Connection", "description": "No matched CAN peripheral", "solution": "Review F41 setting"}];
 
-const baseURL = "https://shyamofficial1004-max.github.io/Yamaha/yamaha.html";
+function searchCode(){
+const q=document.getElementById("wpsCode").value.trim().toUpperCase();
+const result=document.getElementById("wpsResult");
 
-const lines = [
+let exact=errorDatabase.find(e=>e.code.toUpperCase()===q||e.code.toUpperCase()==="E-"+q.replace(/^E-?/,""));
 
-{ line:"FRAME LINE 1", code:"05-200" },
-{ line:"FRAME LINE 2", code:"05-201" },
-{ line:"FRAME LINE 3", code:"05-202" },
-{ line:"FRAME LINE 4", code:"05-203" }
-
-];
-
-lines.forEach((item, lineIndex)=>{
-
-for(let r=1; r<=7; r++){
-
-let machineNo = `${item.code}-100-${r}00`;
-
-let anchorID = `FL${lineIndex+1}R${r}`;
-
-let qrLink = `${baseURL}#${anchorID}`;
-
-document.write(`
-
-<div id="${anchorID}" class="plate">
-
-<div class="header">
-
-<div class="title">
-ROBOT CABIN : ${anchorID}
-</div>
-
-<div class="subtitle">
-${item.line}
-</div>
-
-<div class="updated">
-Updated on 2026
-</div>
-
-</div>
-
-<table>
-
-<tr>
-<td>Location</td>
-<td>${item.line}</td>
-</tr>
-
-<tr>
-<td>Machine No</td>
-<td>${machineNo}</td>
-</tr>
-
-<tr>
-<td>PLC Type</td>
-<td>QCPU-Q00UJ</td>
-</tr>
-
-<tr>
-<td>HMI Type</td>
-<td>GS2110-WTBD-N</td>
-</tr>
-
-<tr>
-<td>Weld Machine</td>
-<td>OTC WB M-350L</td>
-</tr>
-
-<tr>
-<td>Exhaust Motor</td>
-<td>ABB 2HP</td>
-</tr>
-
-<tr>
-<td>VFD</td>
-<td>D700 / D800</td>
-</tr>
-
-<tr>
-<td>Main Source Panel</td>
-<td>PCP-1-1 (MLTP-2S/S-2)</td>
-</tr>
-
-</table>
-
-<div class="btn-area">
-
-<button onclick="window.open('https://drive.google.com/file/d/1ieUO9L5DBp3LAKxNYiAN7SzT6icY2ipr/preview','_blank')">
-
-📄 PANEL DRAWING
-
-</button>
-
-<div class="qr-box">
-
-<div class="qr-title">
-QR CODE - ${anchorID}
-</div>
-
-<img
-src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(qrLink)}"
-alt="QR Code"
->
-
-</div>
-
-<div class="link-text">
-${qrLink}
-</div>
-
-</div>
-
-<div class="footer">
-
-Industrial Asset Tag System • Smart Factory Documentation
-
-</div>
-
-</div>
-
-`);
-
+if(exact){
+result.innerHTML=`<div class="search-card">
+<b>${exact.code}</b><br><br>
+<b>Type:</b> ${exact.type}<br>
+<b>Error Item:</b> ${exact.item}<br>
+<b>Description:</b> ${exact.description}<br>
+<b>Solution:</b> ${exact.solution}
+</div>`;
+return;
 }
 
+let matches=errorDatabase.filter(e=>JSON.stringify(e).toUpperCase().includes(q));
+result.innerHTML=matches.map(e=>`<div class="search-card"><b>${e.code}</b><br>${e.item}</div>`).join('') || 'No matching error found';
+}
+
+const baseURL="https://shyamofficial1004-max.github.io/Yamaha/yamaha.html";
+const lines=[
+{line:"FRAME LINE 1",code:"05-200"},
+{line:"FRAME LINE 2",code:"05-201"},
+{line:"FRAME LINE 3",code:"05-202"},
+{line:"FRAME LINE 4",code:"05-203"}
+];
+
+lines.forEach((item,lineIndex)=>{
+for(let r=1;r<=7;r++){
+
+let machineNo=`${item.code}-100-${r}00`;
+let anchorID=`FL${lineIndex+1}R${r}`;
+let qrLink=`${baseURL}#${anchorID}`;
+
+document.write(`
+<div id="${anchorID}" class="plate">
+<div class="header">
+<div class="title">ROBOT CABIN : ${anchorID}</div>
+<div class="subtitle">${item.line}</div>
+<div class="updated">Updated on 2026</div>
+</div>
+<table>
+<tr><td>Location</td><td>${item.line}</td></tr>
+<tr><td>Machine No</td><td>${machineNo}</td></tr>
+<tr><td>PLC Type</td><td>QCPU-Q00UJ</td></tr>
+<tr><td>HMI Type</td><td>GS2110-WTBD-N</td></tr>
+<tr><td>Weld Machine</td><td>OTC WB M-350L</td></tr>
+<tr><td>Exhaust Motor</td><td>ABB 2HP</td></tr>
+<tr><td>VFD</td><td>D700 / D800</td></tr>
+<tr><td>Main Source Panel</td><td>PCP-1-1 (MLTP-2S/S-2)</td></tr>
+</table>
+<div class="btn-area">
+<button onclick="window.open('https://drive.google.com/file/d/1ieUO9L5DBp3LAKxNYiAN7SzT6icY2ipr/preview','_blank')">📄 PANEL DRAWING</button>
+<div class="qr-box">
+<div>QR CODE - ${anchorID}</div>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(qrLink)}" alt="QR">
+</div>
+<div class="link-text">${qrLink}</div>
+</div>
+<div class="footer">Industrial Asset Tag System • Smart Factory Documentation</div>
+</div>`);
+
+}
 });
-
 </script>
-
 </body>
 </html>
